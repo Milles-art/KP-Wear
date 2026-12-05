@@ -7,6 +7,8 @@ use App\Integrations\Payments\SelcomCheckoutGateway;
 use App\Integrations\Sms\LogSmsGateway;
 use App\Integrations\Sms\NotifyAfricaSmsGateway;
 use App\Integrations\Sms\SmsGateway;
+use App\Integrations\YouTube\RssYouTubeFeedGateway;
+use App\Integrations\YouTube\YouTubeFeedGateway;
 use App\Services\Payments\PaymentStateMachine;
 use App\Support\ProductionSecurityGuard;
 use App\Support\ProxyTrust;
@@ -21,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(YouTubeFeedGateway::class, RssYouTubeFeedGateway::class);
+
         $this->app->bind(PaymentGateway::class, function (Application $app): PaymentGateway {
             $config = $app['config']->get('services.selcom', []);
             $apiKey = $config['api_key'] ?? null;
