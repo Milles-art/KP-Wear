@@ -8,11 +8,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Real content configuration: safe to seed in production.
-        $this->call([
-            VideoContentSeeder::class,
-        ]);
-
         // Demo products and collections are for local/staging only. Running
         // `db:seed` against production must never insert sample catalogue data.
         if (app()->isProduction()) {
