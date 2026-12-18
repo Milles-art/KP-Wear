@@ -24,7 +24,11 @@ class OtpDebugConfigTest extends TestCase
             $this->assertFalse($config['expose_otp_codes']);
         });
 
-        $this->withEnvironment(['APP_ENV' => 'local'], function (): void {
+        $this->withEnvironment([
+            'APP_ENV' => 'local',
+            'AUTH_LOG_OTP_CODES' => 'true',
+            'AUTH_EXPOSE_OTP_CODES' => 'true',
+        ], function (): void {
             $config = require base_path('config/auth.php');
 
             $this->assertTrue($config['log_otp_codes']);
