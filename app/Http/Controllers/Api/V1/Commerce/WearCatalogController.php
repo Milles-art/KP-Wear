@@ -78,7 +78,7 @@ final class WearCatalogController extends Controller
         $collection->load([
             'products' => fn ($query) => $query
                 ->where('is_active', true)
-                ->with('variants')
+                ->with(['variants', 'images'])
                 ->orderBy('wear_products.sort_order')
                 ->orderBy('wear_products.id')
                 ->limit(60),
@@ -89,7 +89,7 @@ final class WearCatalogController extends Controller
 
     public function categories(): JsonResponse
     {
-        $categoryNames = ['Hoodies', 'Long Sleeves', 'T-Shirts', 'Shirts', 'Polos'];
+        $categoryNames = ['Hoodies', 'Long Sleeves', 'T-Shirts', 'Shirts', 'Polos', 'Caps'];
 
         // Resolve one representative product per category with a LIMIT 1 query
         // instead of hydrating the whole catalog just to pick the first row.

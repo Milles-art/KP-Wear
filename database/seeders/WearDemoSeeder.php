@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Administration\StorefrontSetting;
-use App\Models\Wear\WearCollection;
 use App\Models\Wear\WearProduct;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -12,16 +11,10 @@ class WearDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        /*
-         * KP Wear's current development catalog.
-         *
-         * This seeder intentionally replaces the old demo catalogue with the
-         * current 44-image catalog. Production is protected by DatabaseSeeder,
-         * which skips demo seeders in production.
-         */
+        // Add missing catalog items without replacing products, inventory or order references.
         $products = [
             // Hoodies
-            ['name' => 'KP Redefined Graphic Hoodie', 'slug' => 'kp-redefined-graphic-hoodie', 'category' => 'Hoodies', 'price' => 68000, 'badge' => 'New', 'description' => 'A signature KP Wear hoodie with the Redefined graphic, made for bold everyday streetwear.', 'image_path' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-front.webp', 'color' => 'Red', 'key' => 'redefined-graphic-red'],
+            ['name' => 'KP Redefined Graphic Hoodie', 'slug' => 'kp-redefined-graphic-hoodie', 'category' => 'Hoodies', 'price' => 68000, 'badge' => 'New', 'description' => 'A signature KP Wear hoodie with the Redefined graphic, made for bold everyday streetwear.', 'image_path' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-back.webp', 'color' => 'Red', 'key' => 'redefined-graphic-red'],
             ['name' => 'KP Icon Hoodie', 'slug' => 'kp-icon-hoodie', 'category' => 'Hoodies', 'price' => 68000, 'badge' => 'Featured', 'description' => 'A clean navy hoodie built around the KP Wear icon for an understated everyday look.', 'image_path' => 'assets/wear/catalog/products/hoodies/kp-wear-kp-icon-navy-front.webp', 'color' => 'Navy', 'key' => 'kp-icon-navy'],
             ['name' => 'Forest & Cream Panel Hoodie', 'slug' => 'forest-cream-panel-hoodie', 'category' => 'Hoodies', 'price' => 69000, 'badge' => null, 'description' => 'A forest-green and cream color-block hoodie with a bold KP Wear icon.', 'image_path' => 'assets/wear/catalog/products/hoodies/kp-wear-forest-cream-panel-front.webp', 'color' => 'Forest Green', 'key' => 'forest-cream-panel'],
             ['name' => 'Mocha Heritage Hoodie', 'slug' => 'mocha-heritage-hoodie', 'category' => 'Hoodies', 'price' => 69000, 'badge' => null, 'description' => 'A cream and mocha heritage-inspired hoodie with a distinctive KP Wear graphic.', 'image_path' => 'assets/wear/catalog/products/hoodies/kp-wear-mocha-cream-panel-front.webp', 'color' => 'Mocha', 'key' => 'mocha-cream-panel'],
@@ -50,16 +43,16 @@ class WearDemoSeeder extends Seeder
             ['name' => 'Nothing But Konfidence T-Shirt', 'slug' => 'nothing-but-konfidence-t-shirt-black', 'category' => 'T-Shirts', 'price' => 44000, 'badge' => 'Featured', 'description' => 'A black graphic T-shirt built around KP Wear’s Nothing But Konfidence message.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-nothing-but-konfidence-black-front.webp', 'color' => 'Black', 'key' => 'nothing-but-konfidence-black'],
             ['name' => 'KP Signature Block T-Shirt White', 'slug' => 'kp-signature-block-t-shirt-white', 'category' => 'T-Shirts', 'price' => 43000, 'badge' => null, 'description' => 'A white KP signature block T-shirt with a clean graphic layout and everyday fit.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-signature-block-white-front.webp', 'color' => 'White', 'key' => 'kp-signature-block-white'],
             ['name' => 'KP Mascot T-Shirt Black', 'slug' => 'kp-mascot-t-shirt-black', 'category' => 'T-Shirts', 'price' => 42000, 'badge' => null, 'description' => 'A minimalist black KP Wear tee featuring the signature mascot icon.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-mascot-black-front.webp', 'color' => 'Black', 'key' => 'kp-mascot-black'],
-            ['name' => 'KP Block T-Shirt Black', 'slug' => 'kp-block-t-shirt-black', 'category' => 'T-Shirts', 'price' => 43000, 'badge' => 'New', 'description' => 'A black KP block T-shirt with a bold logo treatment and clean back finish.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-front.webp', 'color' => 'Black', 'key' => 'kp-block-black'],
-            ['name' => 'Know Your Worth T-Shirt Peach', 'slug' => 'know-your-worth-t-shirt-peach', 'category' => 'T-Shirts', 'price' => 45000, 'badge' => null, 'description' => 'A peach women’s T-shirt carrying the Know Your Worth graphic with a confident streetwear feel.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-know-your-worth-peach-front.webp', 'color' => 'Peach', 'key' => 'know-your-worth-peach'],
-            ['name' => 'Real Men Build Better T-Shirt Navy', 'slug' => 'real-men-build-better-t-shirt-navy', 'category' => 'T-Shirts', 'price' => 45000, 'badge' => 'Featured', 'description' => 'A navy statement tee built around the Real Men Build Better message.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-real-men-build-better-navy-front.webp', 'color' => 'Navy', 'key' => 'real-men-build-better-navy'],
+            ['name' => 'KP Block T-Shirt Black', 'slug' => 'kp-block-t-shirt-black', 'category' => 'T-Shirts', 'price' => 43000, 'badge' => 'New', 'description' => 'A black KP block T-shirt with a bold logo treatment and clean back finish.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-back.webp', 'color' => 'Black', 'key' => 'kp-block-black'],
+            ['name' => 'Know Your Worth T-Shirt Peach', 'slug' => 'know-your-worth-t-shirt-peach', 'category' => 'T-Shirts', 'price' => 45000, 'badge' => null, 'description' => 'A peach women’s T-shirt carrying the Know Your Worth graphic with a confident streetwear feel.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-know-your-worth-peach-back.webp', 'color' => 'Peach', 'key' => 'know-your-worth-peach'],
+            ['name' => 'Real Men Build Better T-Shirt Navy', 'slug' => 'real-men-build-better-t-shirt-navy', 'category' => 'T-Shirts', 'price' => 45000, 'badge' => 'Featured', 'description' => 'A navy statement tee built around the Real Men Build Better message.', 'image_path' => 'assets/wear/catalog/products/t-shirts/kp-wear-real-men-build-better-navy-back.webp', 'color' => 'Navy', 'key' => 'real-men-build-better-navy'],
         ];
 
         $gallery = [
             'redefined-graphic-red' => [
-                ['role' => 'front', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-front.webp'],
-                ['role' => 'back', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-back.webp'],
-                ['role' => 'lifestyle', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-lifestyle.webp'],
+                ['role' => 'front', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-back.webp'],
+                ['role' => 'back', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-lifestyle.webp'],
+                ['role' => 'lifestyle', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-redefined-graphic-red-front.webp'],
             ],
             'kp-icon-navy' => [
                 ['role' => 'front', 'file' => 'assets/wear/catalog/products/hoodies/kp-wear-kp-icon-navy-front.webp'],
@@ -112,31 +105,26 @@ class WearDemoSeeder extends Seeder
                 ['role' => 'back', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-mascot-black-back.webp'],
             ],
             'kp-block-black' => [
-                ['role' => 'front', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-front.webp'],
-                ['role' => 'back', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-back.webp'],
-                ['role' => 'lifestyle', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-lifestyle.webp'],
+                ['role' => 'front', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-back.webp'],
+                ['role' => 'back', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-lifestyle.webp'],
+                ['role' => 'lifestyle', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-kp-block-black-front.webp'],
             ],
             'know-your-worth-peach' => [
-                ['role' => 'front', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-know-your-worth-peach-front.webp'],
-                ['role' => 'back', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-know-your-worth-peach-back.webp'],
+                ['role' => 'front', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-know-your-worth-peach-back.webp'],
+                ['role' => 'lifestyle', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-know-your-worth-peach-front.webp'],
             ],
             'real-men-build-better-navy' => [
-                ['role' => 'front', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-real-men-build-better-navy-front.webp'],
-                ['role' => 'back', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-real-men-build-better-navy-back.webp'],
+                ['role' => 'front', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-real-men-build-better-navy-back.webp'],
+                ['role' => 'back', 'file' => 'assets/wear/catalog/products/t-shirts/kp-wear-real-men-build-better-navy-front.webp'],
             ],
         ];
 
         DB::transaction(function () use ($products, $gallery): void {
-            // The old catalogue is demo data. Delete products while preserving
-            // historical order-item rows via their existing null-on-delete FKs.
-            $oldProducts = WearProduct::query()->get();
-            foreach ($oldProducts as $product) {
-                $product->collections()->detach();
-                $product->variants()->delete();
-                $product->delete();
-            }
-
             foreach ($products as $index => $definition) {
+                if (WearProduct::where('slug', $definition['slug'])->exists()) {
+                    continue;
+                }
+
                 $product = WearProduct::create([
                     'name' => $definition['name'],
                     'slug' => $definition['slug'],
@@ -188,7 +176,6 @@ class WearDemoSeeder extends Seeder
             'real-men-build-better-t-shirt-navy',
         ];
 
-        WearProduct::query()->update(['is_featured' => false]);
         WearProduct::query()->whereIn('slug', $featuredSlugs)->update(['is_featured' => true]);
 
         $featuredIds = WearProduct::query()
@@ -200,22 +187,9 @@ class WearDemoSeeder extends Seeder
             ->values()
             ->all();
 
-        $collectionIds = WearCollection::query()
-            ->where('is_active', true)
-            ->orderBy('sort_order')
-            ->limit(6)
-            ->pluck('id')
-            ->values()
-            ->all();
-
-        StorefrontSetting::updateOrCreate(
+        StorefrontSetting::firstOrCreate(
             ['key' => 'homepage_featured_product_ids'],
             ['group' => 'homepage', 'value' => json_encode($featuredIds)]
-        );
-
-        StorefrontSetting::updateOrCreate(
-            ['key' => 'homepage_featured_collection_ids'],
-            ['group' => 'homepage', 'value' => json_encode($collectionIds)]
         );
     }
 }

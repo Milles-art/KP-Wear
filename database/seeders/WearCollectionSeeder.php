@@ -112,11 +112,6 @@ class WearCollectionSeeder extends Seeder
             ],
         ];
 
-        $activeSlugs = array_column($collections, 'slug');
-        WearCollection::query()
-            ->whereNotIn('slug', $activeSlugs)
-            ->update(['is_active' => false]);
-
         foreach ($collections as $definition) {
             $productSlugs = $definition['products'];
             unset($definition['products']);
@@ -137,7 +132,7 @@ class WearCollectionSeeder extends Seeder
                 }
             }
 
-            $collection->products()->sync($sync);
+            $collection->products()->syncWithoutDetaching($sync);
         }
     }
 }

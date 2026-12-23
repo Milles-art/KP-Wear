@@ -14,7 +14,7 @@ class WishlistController extends Controller
     {
         $items = $request->user()
             ->wearWishlist()
-            ->with('product')
+            ->with('product.images')
             ->latest()
             ->paginate(24);
 

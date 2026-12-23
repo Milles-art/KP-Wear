@@ -29,7 +29,7 @@ final class StorefrontController extends Controller
         $products = WearProduct::query()
             ->where('is_active', true)
             ->when($productIds, fn ($query) => $query->whereIn('id', $productIds))
-            ->with('variants')
+            ->with(['variants', 'images'])
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -42,7 +42,7 @@ final class StorefrontController extends Controller
         if ($products->isEmpty()) {
             $products = WearProduct::query()
                 ->where('is_active', true)
-                ->with('variants')
+                ->with(['variants', 'images'])
                 ->orderByDesc('is_featured')
                 ->orderBy('sort_order')
                 ->orderBy('id')
@@ -58,7 +58,7 @@ final class StorefrontController extends Controller
         $collections = WearCollection::query()
             ->where('is_active', true)
             ->when($collectionIds, fn ($query) => $query->whereIn('id', $collectionIds))
-            ->with(['products' => fn ($query) => $query->where('is_active', true)->with('variants')])
+            ->with(['products' => fn ($query) => $query->where('is_active', true)->with(['variants', 'images'])])
             ->withCount(['products' => fn ($query) => $query->where('is_active', true)])
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -66,11 +66,11 @@ final class StorefrontController extends Controller
             ->get();
 
         if ($collections->isEmpty()) {
-            $fallbackCategories = ['Hoodies', 'Long Sleeves', 'T-Shirts', 'Shirts', 'Polos'];
+            $fallbackCategories = ['Hoodies', 'Long Sleeves', 'T-Shirts', 'Shirts', 'Polos', 'Caps'];
             $fallbackProducts = WearProduct::query()
                 ->where('is_active', true)
                 ->whereIn('category', $fallbackCategories)
-                ->with('variants')
+                ->with(['variants', 'images'])
                 ->orderByDesc('is_featured')
                 ->orderBy('sort_order')
                 ->orderBy('id')

@@ -921,3 +921,15 @@ body.kp-storefront { overflow-x: hidden; overflow-x: clip; }
         scroll-behavior: auto !important;
     }
 }
+
+@media (any-hover: hover) {
+    .kp-product-card:hover .kp-card-back.is-loaded {
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .kp-card-back {
+            transition: opacity 180ms ease;
+        }
+    }
+}

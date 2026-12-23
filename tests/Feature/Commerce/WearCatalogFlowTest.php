@@ -175,7 +175,7 @@ final class WearCatalogFlowTest extends TestCase
 
         $this->getJson('/api/v1/wear/categories')
             ->assertOk()
-            ->assertJsonCount(5, 'data')
+            ->assertJsonCount(6, 'data')
             ->assertJsonPath('data.0.name', 'Hoodies')
             ->assertJsonPath('data.0.slug', 'hoodies')
             ->assertJsonPath('data.1.name', 'Long Sleeves')
@@ -185,7 +185,8 @@ final class WearCatalogFlowTest extends TestCase
             ->assertJsonPath('data.3.name', 'Shirts')
             ->assertJsonPath('data.3.slug', 'shirts')
             ->assertJsonPath('data.4.name', 'Polos')
-            ->assertJsonPath('data.4.slug', 'polos');
+            ->assertJsonPath('data.4.slug', 'polos')
+            ->assertJsonPath('data.5.slug', 'caps');
     }
 
     public function test_catalog_rejects_invalid_per_page_parameter(): void

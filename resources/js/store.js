@@ -430,6 +430,8 @@
 
           const image =
             resolveProductImage(p);
+          const back = p.gallery?.find(shot => shot.role === 'back' && shot.url);
+          const backImage = back && resolveProductImage({ image: back.url });
 
           const primaryVariant =
             findFirstVariant(p);
@@ -464,6 +466,10 @@
                     onerror="this.onerror=null;this.src='/assets/wear/catalog/placeholder.svg'"
                     class="h-full w-full object-contain p-4 transition duration-500 ease-out group-hover:scale-105"
                   >
+                  ${backImage && backImage !== image && backImage !== PLACEHOLDER_IMAGE ? `
+                    <img src="${escapeHtml(backImage)}" alt="" loading="lazy"
+                      class="kp-card-back pointer-events-none absolute inset-0 h-full w-full bg-white object-contain p-4 opacity-0">
+                  ` : ''}
                 </a>
 
                 <div
@@ -631,6 +637,12 @@
           `;
         })
         .join('');
+
+    container.querySelectorAll('.kp-card-back').forEach(img => {
+      const ready = () => img.classList.add('is-loaded');
+      if (img.complete && img.naturalWidth) ready();
+      else img.addEventListener('load', ready, { once: true });
+    });
 
     if (products.length >= 12) {
       const editorialMount = document.createElement('div');

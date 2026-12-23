@@ -66,7 +66,8 @@ final class WearStorefrontFlowTest extends TestCase
 
         $this->getJson('/api/v1/wear/categories')
             ->assertOk()
-            ->assertJsonCount(5, 'data')
+            ->assertJsonCount(6, 'data')
+            ->assertJsonPath('data.5.slug', 'caps')
             ->assertJsonPath('data.0.image', asset('assets/wear/catalog/generated/product-11.jpg'))
             ->assertJsonPath('data.2.image', asset('assets/wear/catalog/generated/product-03.jpg'));
     }

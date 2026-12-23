@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             WearDemoSeeder::class,
             WearCollectionSeeder::class,
+            WearSignatureSeeder::class,
         ]);
     }
 }

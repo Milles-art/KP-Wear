@@ -15,6 +15,7 @@ final class CategoryController extends Controller
         'T-Shirts',
         'Shirts',
         'Polos',
+        'Caps',
     ];
 
     public function index(Request $request): View

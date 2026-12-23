@@ -20,6 +20,7 @@ final class ProductController extends Controller
         'T-Shirts',
         'Shirts',
         'Polos',
+        'Caps',
     ];
 
     public function index(Request $request): View
