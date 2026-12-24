@@ -21,6 +21,9 @@ final class EnsureAdminTwoFactor
             $user
             && config('security.admin_require_2fa', true)
             && ! $user->twoFactorEnabled()
+            && ! (app()->isLocal()
+                && config('kp_local_sso.directory')
+                && $request->session()->get('kp_control_mfa_user') === (string) $user->getKey())
             && ! $request->routeIs('admin.security.two-factor.*', 'admin.logout')
         ) {
             return redirect()

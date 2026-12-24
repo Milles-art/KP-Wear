@@ -48,7 +48,14 @@
             </div>
         </header>
 
-        <main class="kp-admin-workspace w-full flex-1 px-5 py-5 sm:px-7 sm:py-7">@yield('content')</main>
+        <main class="kp-admin-workspace w-full flex-1 px-5 py-5 sm:px-7 sm:py-7">
+            @if (app()->isLocal() && config('kp_local_sso.directory'))
+                <a href="http://127.0.0.1:5174/dashboard" class="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-950">
+                    <span aria-hidden="true">←</span> Back to KP Control
+                </a>
+            @endif
+            @yield('content')
+        </main>
     </div>
 </div>
 </body>

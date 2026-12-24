@@ -101,3 +101,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });
+
+if (app()->isLocal() && config('kp_local_sso.directory')) {
+    $registerLocalSso = require dirname(base_path(), 1).'/KP Control/local-sso/laravel.php';
+    $registerLocalSso('kp-wear', 8000, '/admin/kp-control');
+}

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use KpControl\LocalSso\OwnerSession;
 
 final class AuthController extends Controller
 {
@@ -19,10 +20,16 @@ final class AuthController extends Controller
 
     private const PENDING_2FA_TTL_MINUTES = 5;
 
-    public function showLogin(): View|RedirectResponse
+    public function showLogin(Request $request): View|RedirectResponse
     {
         if (Auth::check() && Auth::user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
+        }
+
+        if (app()->isLocal() && config('kp_local_sso.directory') && ! $request->boolean('standalone')) {
+            require_once dirname(base_path(), 1).'/KP Control/local-sso/OwnerSession.php';
+
+            return OwnerSession::redirectFrom($request, 'kp-wear', '/admin');
         }
 
         return view('admin.auth.login');
@@ -121,6 +128,8 @@ final class AuthController extends Controller
     {
         Auth::login($user);
         $request->session()->regenerate();
+        $request->session()->put('kp_control_generation', 'standalone');
+        $request->session()->forget('kp_control_mfa_user');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -129,6 +138,8 @@ final class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect()->route('admin.login', app()->isLocal() && config('kp_local_sso.directory')
+            ? ['standalone' => 1]
+            : []);
     }
 }
